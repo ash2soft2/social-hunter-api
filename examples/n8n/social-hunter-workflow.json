@@ -1,0 +1,91 @@
+{
+    "name": "Social Hunter — Social Media Scraper API (n8n Template)",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "manual-trigger",
+            "name": "When clicking Test workflow",
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                240,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "method": "POST",
+                "url": "https://socialhunterlab.com/api/v1/extract/instagram/hashtag_posts",
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer sh_live_YOUR_API_KEY"
+                        },
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "sendBody": true,
+                "specifyBody": "json",
+                "jsonBody": "{\"keyword\": \"ai\", \"format\": \"json\", \"sync\": true}",
+                "options": {
+                    "timeout": 120000
+                }
+            },
+            "id": "social-hunter-extract",
+            "name": "Social Hunter Extract",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+                500,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "rows",
+                "options": {}
+            },
+            "id": "split-rows",
+            "name": "Split Rows",
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                760,
+                300
+            ]
+        }
+    ],
+    "connections": {
+        "When clicking Test workflow": {
+            "main": [
+                [
+                    {
+                        "node": "Social Hunter Extract",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Social Hunter Extract": {
+            "main": [
+                [
+                    {
+                        "node": "Split Rows",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {
+        "executionOrder": "v1"
+    }
+}
